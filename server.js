@@ -1,6 +1,6 @@
 // Mini CRM — Client Lead Management System
 // Built by Prince Kushwaha — princekushwah140@gmail.com
-// Future Interns, Full Stack Web Development — Task 2 (FUTURE_FS_02)
+// A personal project — a Node.js / Express backend for the Mini CRM.
 //
 // Node.js / Express backend for the same CRM that runs in index.html.
 // The static demo in index.html stores leads in localStorage. This server

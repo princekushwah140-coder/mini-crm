@@ -1,8 +1,6 @@
-# FUTURE_FS_02 — Client Lead Management System (Mini CRM)
+# Client Lead Management System (Mini CRM)
 
-Future Interns — Full Stack Web Development Internship, Task 2 (2026)
-
-A simple yet functional CRM for a business owner or admin to store leads from website contact forms, track their status, add follow-up notes, and convert them into clients.
+A simple yet functional CRM I built for a business owner or admin to store leads from website contact forms, track their status, add follow-up notes, and convert them into clients.
 
 ## Who I am
 
@@ -46,7 +44,7 @@ When someone fills a contact form on a website, a business needs a way to store 
 ## Project structure
 
 ```
-FUTURE_FS_02/
+mini-crm/
 ├── index.html      # Complete working CRM dashboard (open it in a browser)
 ├── server.js       # Node.js / Express backend with REST APIs for leads
 ├── package.json    # Backend dependencies and scripts
@@ -59,8 +57,8 @@ This is the fastest way to try the CRM:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/princekushwah140-coder/FUTURE_FS_02.git
-   cd FUTURE_FS_02
+   git clone https://github.com/princekushwah140-coder/mini-crm.git
+   cd mini-crm
    ```
 2. Open `index.html` in a browser (double-click it, or serve it):
    ```bash
@@ -77,8 +75,8 @@ Leads are saved in the browser (localStorage), so they stay after you close the 
 1. Install Node.js (version 18 or newer) from https://nodejs.org/
 2. Clone the repository and install dependencies:
    ```bash
-   git clone https://github.com/princekushwah140-coder/FUTURE_FS_02.git
-   cd FUTURE_FS_02
+   git clone https://github.com/princekushwah140-coder/mini-crm.git
+   cd mini-crm
    npm install
    ```
 3. Start the server:
@@ -121,16 +119,6 @@ curl -X POST http://localhost:3000/api/leads \
 - How quickly can I see new leads? They appear at the top of the list and in the New column of the board, with the dashboard count.
 - Can I track follow-ups easily? Each lead has a follow-up list with due dates, and overdue ones stand out.
 - Can I see which leads converted? The Converted count and conversion rate on the dashboard, plus the Converted column on the board.
-
-## Internship
-
-- Organisation: Future Interns
-- Domain: Full Stack Web Development
-- Task: Task 2 — Client Lead Management System (Mini CRM)
-- Track code: FS
-- Repository name format: FUTURE_FS_02
-
-Related task: Task 1 — Personal Professional Portfolio Website — is in the repository `FUTURE_FS_01`.
 
 ## Contact
 
