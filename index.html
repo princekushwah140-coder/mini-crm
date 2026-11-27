@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mini CRM — Client Lead Management System by Prince Kushwaha. Track leads, update status, add notes and follow-ups.">
+<title>Mini CRM — Client Lead Management System | Prince Kushwaha</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#2563eb;--primary-dark:#1d4ed8;--green:#16a34a;--amber:#d97706;--red:#dc2626;--radius:12px;--shadow:0 4px 20px rgba(15,23,42,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--primary)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:var(--primary)}
+label{font-size:13px;font-weight:600;color:#334155;display:block;margin:12px 0 6px}
+header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0}
+header h1 span{color:#93c5fd}
+header p{margin:2px 0 0;font-size:13px;color:#cbd5e1}
+header .spacer{flex:1}
+.btn{background:var(--primary);color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover{background:var(--primary-dark)}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--border)}
+.btn.small{padding:7px 10px;font-size:13px}
+.btn.danger{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:4px 0 18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.stat b{font-size:28px;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.toolbar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:end;box-shadow:var(--shadow)}
+.toolbar .field{flex:1;min-width:170px}
+.toolbar .field label{margin-top:0}
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.view-toggle button{border:0;background:#fff;padding:10px 14px}
+.view-toggle button.active{background:var(--primary);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f8fafc}
+tr:hover td{background:#f8fafc}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.new{background:#dbeafe;color:#1e40af}
+.badge.contacted{background:#fef3c7;color:#92400e}
+.badge.converted{background:#dcfce7;color:#166534}
+.muted{color:var(--muted);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px}
+.board-col{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;min-height:180px}
+.board-col h3{margin:4px 0 12px;font-size:14px}
+.lead-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.lead-card b{display:block}
+.lead-card .muted{font-size:12px}
+.lead-card .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;z-index:50;overflow:auto}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:22px}
+.modal h2{margin:0 0 6px}
+.modal .close-x{float:right;border:0;background:none;font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.note{border-left:3px solid var(--primary);background:#f8fafc;padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.followup{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0}
+.followup.overdue{border-color:#fecaca;background:#fef2f2}
+.followup.due-today{border-color:#fde68a;background:#fffbeb}
+.followup.done{opacity:.6;text-decoration:line-through}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a,#2563eb)}
+.auth-card{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth-card h1{margin:0 0 6px;font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;z-index:100}
+footer{max-width:1180px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<!-- Admin access: first open asks you to set your own password. No default password is shown anywhere. -->
+<div id="auth-screen" class="auth-wrap">
+  <div class="auth-card">
+    <h1>Mini CRM</h1>
+    <p class="muted">Client Lead Management System — by Prince Kushwaha</p>
+    <div id="setup-box">
+      <h2 style="font-size:18px;margin:18px 0 4px">Set your admin password</h2>
+      <p class="muted">This is the first time you are opening the CRM on this browser. Create a password only you know. You will use it to open the admin panel next time.</p>
+      <label for="setup-pass">Create password</label>
+      <input id="setup-pass" type="password" autocomplete="new-password" placeholder="Choose a strong password">
+      <label for="setup-pass2">Confirm password</label>
+      <input id="setup-pass2" type="password" autocomplete="new-password" placeholder="Type it again">
+      <p id="setup-error" class="muted" style="color:var(--red)"></p>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="setupAdmin()">Create password &amp; open CRM</button>
+    </div>
+    <div id="login-box" class="hidden">
+      <h2 style="font-size:18px;margin:18px 0 4px">Admin sign in</h2>
+      <p class="muted">Enter your admin password to view and manage leads.</p>
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" autocomplete="current-password" placeholder="Your admin password" onkeydown="if(event.key==='Enter')loginAdmin()">
+      <p id="login-error" class="muted" style="color:var(--red)"></p>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="loginAdmin()">Sign in</button>
+      <button class="btn ghost" style="width:100%;margin-top:10px" onclick="resetAdmin()">Forgot password? Reset CRM data</button>
+      <p class="muted" style="margin-top:12px">Resetting clears the password and all leads saved in this browser. Use it only if you have forgotten the password.</p>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div>
+    <h1>Mini CRM <span>— Client Lead Management</span></h1>
+    <p>Prince Kushwaha · princekushwah140@gmail.com · Future Interns — Task 2 (FUTURE_FS_02)</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn ghost" onclick="openChangePassword()">Change password</button>
+  <button class="btn ghost" onclick="logout()">Log out</button>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Lead summary"></section>
+
+  <section class="toolbar">
+    <div class="field"><label for="search">Search leads</label><input id="search" type="search" placeholder="Search name, email or company…" oninput="render()"></div>
+    <div class="field"><label for="filter-status">Status</label><select id="filter-status" onchange="render()"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="converted">Converted</option></select></div>
+    <div class="field"><label for="filter-source">Source</label><select id="filter-source" onchange="render()"><option value="">All sources</option><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Instagram</option><option>Call</option><option>Other</option></select></div>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button id="btn-list" class="active" onclick="setView('list')">List</button>
+      <button id="btn-board" onclick="setView('board')">Board</button>
+    </div>
+    <button class="btn" onclick="openLeadForm()">+ Add lead</button>
+    <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+    <button class="btn ghost" onclick="loadSamples()">Load sample leads</button>
+  </section>
+
+  <section class="card" id="list-view">
+    <table>
+      <thead><tr><th>Lead</th><th>Contact</th><th>Source</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody id="lead-rows"></tbody>
+    </table>
+    <div id="empty-state" class="empty hidden">
+      <h3>No leads yet</h3>
+      <p>Click “Add lead” to add your first lead, or load the sample leads to see how the CRM works. Sample leads can be deleted at any time.</p>
+      <button class="btn" onclick="openLeadForm()">+ Add your first lead</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="board-view"><div class="board" id="board"></div></section>
+
+  <p class="muted" style="margin-top:14px">Leads are saved in this browser (localStorage), so they stay here after you close the tab. To use the same data from the Node.js backend instead, run <code>server.js</code> — see the README.</p>
+</main>
+
+<footer>
+  Mini CRM — built by Prince Kushwaha, B.Tech ECE, OIST Bhopal (RGPV), expected 2029. Future Interns Full Stack Web Development — Task 2.
+</footer>
+</div>
+
+<!-- Add / Edit lead -->
+<div class="modal-backdrop" id="lead-modal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('lead-modal')" aria-label="Close">×</button>
+    <h2 id="lead-modal-title">Add lead</h2>
+    <p class="muted">Add a lead from a website contact form, a call, or a referral.</p>
+    <form id="lead-form" onsubmit="saveLead(event)">
+      <input type="hidden" id="lead-id">
+      <div class="grid2">
+        <div><label for="f-name">Name *</label><input id="f-name" required placeholder="e.g. Aarav Sharma"></div>
+        <div><label for="f-email">Email *</label><input id="f-email" type="email" required placeholder="name@example.com"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" placeholder="+91 98765 43210"></div>
+        <div><label for="f-company">Company / Business</label><input id="f-company" placeholder="e.g. Sharma Bakery"></div>
+        <div><label for="f-source">Source *</label><select id="f-source"><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Instagram</option><option>Call</option><option>Other</option></select></div>
+        <div><label for="f-status">Status *</label><select id="f-status"><option value="new">New</option><option value="contacted">Contacted</option><option value="converted">Converted</option></select></div>
+      </div>
+      <label for="f-notes">First note (optional)</label>
+      <textarea id="f-notes" rows="3" placeholder="What did they ask for? Any context from the first contact?"></textarea>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn" type="submit" style="flex:1">Save lead</button>
+        <button class="btn ghost" type="button" onclick="closeModal('lead-modal')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lead detail: notes + follow-ups -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal">
+    <button class="close-x" onclick="closeModal('detail-modal')" aria-label="Close">×</button>
+    <h2 id="detail-name">Lead</h2>
+    <p class="muted" id="detail-meta"></p>
+    <div id="detail-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+    <h3 style="margin-top:18px">Follow-ups</h3>
+    <div id="followup-list"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="followup-text" placeholder="e.g. Call to discuss pricing" style="flex:2;min-width:180px">
+      <input id="followup-date" type="date" style="flex:1;min-width:150px">
+      <button class="btn small" onclick="addFollowup()">Add follow-up</button>
+    </div>
+    <h3 style="margin-top:18px">Notes</h3>
+    <div id="note-list"></div>
+    <textarea id="note-text" rows="3" placeholder="Add a note — what was discussed, what was promised, next step…"></textarea>
+    <button class="btn small" style="margin-top:8px" onclick="addNote()">Add note</button>
+  </div>
+</div>
+
+<!-- Change password -->
+<div class="modal-backdrop" id="password-modal">
+  <div class="modal" style="max-width:440px">
+    <button class="close-x" onclick="closeModal('password-modal')" aria-label="Close">×</button>
+    <h2>Change admin password</h2>
+    <label for="old-pass">Current password</label>
+    <input id="old-pass" type="password">
+    <label for="new-pass">New password</label>
+    <input id="new-pass" type="password">
+    <p id="password-error" class="muted" style="color:var(--red)"></p>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="changePassword()">Save new password</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Mini CRM — Client Lead Management System
+// Built by Prince Kushwaha. Data is stored in localStorage in this browser.
+// The Node.js backend in server.js provides the same CRUD API with in-memory storage.
+const LEADS_KEY = 'fs02_leads';
+const ADMIN_KEY = 'fs02_admin_hash';
+const SESSION_KEY = 'fs02_session';
+let leads = loadLeads();
+let view = 'list';
+let currentLeadId = null;
+
+function loadLeads(){ try{ return JSON.parse(localStorage.getItem(LEADS_KEY)) || []; }catch(e){ return []; } }
+function saveLeads(){ localStorage.setItem(LEADS_KEY, JSON.stringify(leads)); }
+function uid(){ return 'lead_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(iso){ if(!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}); }
+function fmtDateTime(iso){ if(!iso) return '—'; return new Date(iso).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); }
+// Simple one-way hash for the demo admin gate. This is not a substitute for real
+// server-side authentication in production — the backend in server.js uses sessions.
+async function hashPass(p){ const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fs02:' + p)); return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join(''); }
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(()=> t.style.display = 'none', 2600); }
+function showApp(){ document.getElementById('auth-screen').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); render(); }
+function checkAuth(){
+  const hasPass = !!localStorage.getItem(ADMIN_KEY);
+  document.getElementById('setup-box').classList.toggle('hidden', hasPass);
+  document.getElementById('login-box').classList.toggle('hidden', !hasPass);
+  if(sessionStorage.getItem(SESSION_KEY) === '1' && hasPass) showApp();
+}
+async function setupAdmin(){
+  const p = document.getElementById('setup-pass').value;
+  const p2 = document.getElementById('setup-pass2').value;
+  const err = document.getElementById('setup-error');
+  if(p.length < 6){ err.textContent = 'Please choose a password of at least 6 characters.'; return; }
+  if(p !== p2){ err.textContent = 'The two passwords do not match.'; return; }
+  localStorage.setItem(ADMIN_KEY, await hashPass(p));
+  sessionStorage.setItem(SESSION_KEY, '1');
+  toast('Admin password set. Welcome to your CRM.');
+  showApp();
+}
+async function loginAdmin(){
+  const p = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if(await hashPass(p) === localStorage.getItem(ADMIN_KEY)){ sessionStorage.setItem(SESSION_KEY, '1'); showApp(); }
+  else err.textContent = 'Wrong password. Please try again.';
+}
+function logout(){ sessionStorage.removeItem(SESSION_KEY); location.reload(); }
+function resetAdmin(){
+  if(!confirm('This will clear your admin password and ALL leads saved in this browser. Continue?')) return;
+  localStorage.removeItem(ADMIN_KEY); localStorage.removeItem(LEADS_KEY); sessionStorage.removeItem(SESSION_KEY); location.reload();
+}
+async function changePassword(){
+  const oldP = document.getElementById('old-pass').value;
+  const newP = document.getElementById('new-pass').value;
+  const err = document.getElementById('password-error');
+  if(await hashPass(oldP) !== localStorage.getItem(ADMIN_KEY)){ err.textContent = 'Current password is wrong.'; return; }
+  if(newP.length < 6){ err.textContent = 'New password must be at least 6 characters.'; return; }
+  localStorage.setItem(ADMIN_KEY, await hashPass(newP));
+  closeModal('password-modal'); toast('Password changed.');
+}
+function openChangePassword(){ document.getElementById('old-pass').value=''; document.getElementById('new-pass').value=''; document.getElementById('password-error').textContent=''; document.getElementById('password-modal').classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function setView(v){ view = v; document.getElementById('btn-list').classList.toggle('active', v==='list'); document.getElementById('btn-board').classList.toggle('active', v==='board'); document.getElementById('list-view').classList.toggle('hidden', v!=='list'); document.getElementById('board-view').classList.toggle('hidden', v!=='board'); render(); }
+function filteredLeads(){
+  const q = (document.getElementById('search').value || '').toLowerCase();
+  const st = document.getElementById('filter-status').value;
+  const src = document.getElementById('filter-source').value;
+  return leads.filter(l =>
+    (!q || [l.name, l.email, l.company].join(' ').toLowerCase().includes(q)) &&
+    (!st || l.status === st) && (!src || l.source === src)
+  ).sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+}
+function render(){
+  const total = leads.length;
+  const nNew = leads.filter(l => l.status==='new').length;
+  const nContacted = leads.filter(l => l.status==='contacted').length;
+  const nConverted = leads.filter(l => l.status==='converted').length;
+  const rate = total ? Math.round(nConverted / total * 100) : 0;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><b>${total}</b><span>Total leads</span></div>
+    <div class="stat"><b>${nNew}</b><span>New</span></div>
+    <div class="stat"><b>${nContacted}</b><span>Contacted</span></div>
+    <div class="stat"><b>${nConverted}</b><span>Converted</span></div>
+    <div class="stat"><b>${rate}%</b><span>Conversion rate</span></div>`;
+  const rows = filteredLeads();
+  document.getElementById('empty-state').classList.toggle('hidden', rows.length > 0 || total > 0);
+  document.getElementById('lead-rows').innerHTML = rows.map(l => `
+    <tr>
+      <td><b>${esc(l.name)}</b><br><span class="muted">${esc(l.company || '—')}</span></td>
+      <td>${esc(l.email)}<br><span class="muted">${esc(l.phone || '')}</span></td>
+      <td>${esc(l.source)}</td>
+      <td><span class="badge ${l.status}">${l.status}</span></td>
+      <td><span class="muted">${fmtDate(l.createdAt)}<br>Updated ${fmtDate(l.updatedAt)}</span></td>
+      <td>
+        <button class="btn ghost small" onclick="openDetail('${l.id}')">View</button>
+        <button class="btn ghost small" onclick="openLeadForm('${l.id}')">Edit</button>
+        <button class="btn danger small" onclick="deleteLead('${l.id}')">Delete</button>
+      </td>
+    </tr>`).join('');
+  const board = document.getElementById('board');
+  board.innerHTML = ['new','contacted','converted'].map(status => `
+    <div class="board-col"><h3>${status[0].toUpperCase()+status.slice(1)} (${rows.filter(l => l.status===status).length})</h3>
+      ${rows.filter(l => l.status===status).map(l => `
+        <div class="lead-card"><b>${esc(l.name)}</b><span class="muted">${esc(l.email)} · ${esc(l.source)}</span>
+        <div class="row">
+          ${status!=='converted' ? `<button class="btn green small" onclick="setStatus('${l.id}','${status==='new'?'contacted':'converted'}')">${status==='new' ? 'Mark contacted →' : 'Mark converted →'}</button>` : ''}
+          <button class="btn ghost small" onclick="openDetail('${l.id}')">View</button>
+        </div></div>`).join('') || '<p class="muted">No leads here yet.</p>'}
+    </div>`).join('');
+}
+function openLeadForm(id){
+  const f = document.getElementById('lead-form'); f.reset();
+  document.getElementById('lead-id').value = id || '';
+  document.getElementById('lead-modal-title').textContent = id ? 'Edit lead' : 'Add lead';
+  if(id){
+    const l = leads.find(x => x.id === id); if(!l) return;
+    document.getElementById('f-name').value = l.name; document.getElementById('f-email').value = l.email;
+    document.getElementById('f-phone').value = l.phone || ''; document.getElementById('f-company').value = l.company || '';
+    document.getElementById('f-source').value = l.source; document.getElementById('f-status').value = l.status;
+  }
+  document.getElementById('lead-modal').classList.add('open');
+}
+function saveLead(e){
+  e.preventDefault();
+  const id = document.getElementById('lead-id').value;
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  const source = document.getElementById('f-source').value;
+  const status = document.getElementById('f-status').value;
+  const firstNote = document.getElementById('f-notes').value.trim();
+  const now = new Date().toISOString();
+  if(id){
+    const l = leads.find(x => x.id === id); if(!l) return;
+    Object.assign(l, {name, email, phone, company, source, status, updatedAt: now});
+    if(firstNote) l.notes.push({text: firstNote, at: now});
+    toast('Lead updated.');
+  } else {
+    const l = {id: uid(), name, email, phone, company, source, status, createdAt: now, updatedAt: now, notes: [], followups: []};
+    if(firstNote) l.notes.push({text: firstNote, at: now});
+    leads.push(l); toast('Lead added.');
+  }
+  saveLeads(); closeModal('lead-modal'); render();
+}
+function setStatus(id, status){
+  const l = leads.find(x => x.id === id); if(!l) return;
+  l.status = status; l.updatedAt = new Date().toISOString();
+  l.notes.push({text: 'Status changed to ' + status + '.', at: l.updatedAt});
+  saveLeads(); render(); toast('Status updated to ' + status + '.');
+}
+function deleteLead(id){
+  const l = leads.find(x => x.id === id); if(!l) return;
+  if(!confirm('Delete lead ' + l.name + '? This cannot be undone.')) return;
+  leads = leads.filter(x => x.id !== id); saveLeads(); render(); toast('Lead deleted.');
+}
+function openDetail(id){
+  currentLeadId = id;
+  const l = leads.find(x => x.id === id); if(!l) return;
+  document.getElementById('detail-name').textContent = l.name;
+  document.getElementById('detail-meta').textContent = `${l.email}${l.phone ? ' · ' + l.phone : ''} · ${l.company || 'No company'} · ${l.source} · Created ${fmtDate(l.createdAt)} · Updated ${fmtDate(l.updatedAt)}`;
+  document.getElementById('detail-actions').innerHTML = `
+    <span class="badge ${l.status}">${l.status}</span>
+    <button class="btn small" onclick="setStatus('${l.id}','new')">New</button>
+    <button class="btn small" onclick="setStatus('${l.id}','contacted');openDetail('${l.id}')">Contacted</button>
+    <button class="btn green small" onclick="setStatus('${l.id}','converted');openDetail('${l.id}')">Converted</button>
+    <button class="btn ghost small" onclick="closeModal('detail-modal');openLeadForm('${l.id}')">Edit</button>`;
+  renderDetailLists(l);
+  document.getElementById('detail-modal').classList.add('open');
+}
+function renderDetailLists(l){
+  const today = new Date().toISOString().slice(0,10);
+  document.getElementById('followup-list').innerHTML = l.followups.length ? l.followups.map((f,i) => {
+    const cls = f.done ? 'done' : (f.due < today ? 'overdue' : (f.due === today ? 'due-today' : ''));
+    const label = f.done ? 'Done' : (f.due < today ? 'Overdue' : (f.due === today ? 'Due today' : 'Due ' + fmtDate(f.due)));
+    return `<div class="followup ${cls}"><span>${esc(f.text)}<br><span class="muted">${label}</span></span><span><button class="btn ghost small" onclick="toggleFollowup(${i})">${f.done ? 'Undo' : 'Done'}</button> <button class="btn danger small" onclick="removeFollowup(${i})">×</button></span></div>`;
+  }).join('') : '<p class="muted">No follow-ups yet. Add one below.</p>';
+  document.getElementById('note-list').innerHTML = l.notes.length ? [...l.notes].reverse().map(n => `<div class="note">${esc(n.text)}<br><span class="muted">${fmtDateTime(n.at)}</span></div>`).join('') : '<p class="muted">No notes yet.</p>';
+}
+function addNote(){
+  const l = leads.find(x => x.id === currentLeadId); if(!l) return;
+  const text = document.getElementById('note-text').value.trim(); if(!text) return;
+  l.notes.push({text, at: new Date().toISOString()}); l.updatedAt = new Date().toISOString();
+  document.getElementById('note-text').value = ''; saveLeads(); renderDetailLists(l); render(); toast('Note added.');
+}
+function addFollowup(){
+  const l = leads.find(x => x.id === currentLeadId); if(!l) return;
+  const text = document.getElementById('followup-text').value.trim();
+  const due = document.getElementById('followup-date').value;
+  if(!text || !due){ toast('Add a follow-up and a due date.'); return; }
+  l.followups.push({text, due, done: false}); l.updatedAt = new Date().toISOString();
+  document.getElementById('followup-text').value = ''; document.getElementById('followup-date').value = '';
+  saveLeads(); renderDetailLists(l); render(); toast('Follow-up added.');
+}
+function toggleFollowup(i){ const l = leads.find(x => x.id === currentLeadId); if(!l) return; l.followups[i].done = !l.followups[i].done; l.updatedAt = new Date().toISOString(); saveLeads(); renderDetailLists(l); render(); }
+function removeFollowup(i){ const l = leads.find(x => x.id === currentLeadId); if(!l) return; l.followups.splice(i,1); saveLeads(); renderDetailLists(l); render(); }
+function exportCSV(){
+  const rows = [['Name','Email','Phone','Company','Source','Status','Created','Updated']];
+  filteredLeads().forEach(l => rows.push([l.name, l.email, l.phone||'', l.company||'', l.source, l.status, l.createdAt, l.updatedAt]));
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'mini-crm-leads.csv'; a.click(); URL.revokeObjectURL(a.href);
+  toast('Leads exported as CSV.');
+}
+function loadSamples(){
+  if(leads.length && !confirm('Add 3 sample leads to the list? You can delete them at any time.')) return;
+  const now = new Date().toISOString();
+  const samples = [
+    {name:'Aarav Sharma', email:'aarav@sharmabakery.in', phone:'+91 98765 43210', company:'Sharma Bakery', source:'Website', status:'new'},
+    {name:'Meera Patel', email:'meera@patelstudio.com', phone:'+91 98220 11223', company:'Patel Design Studio', source:'LinkedIn', status:'contacted'},
+    {name:'Rohan Verma', email:'rohan@vermafitness.in', phone:'+91 98111 22334', company:'Verma Fitness', source:'Referral', status:'converted'}
+  ];
+  samples.forEach(s => leads.push({id: uid(), ...s, createdAt: now, updatedAt: now, notes:[{text:'Sample lead added to try out the CRM. Delete it when you add your real leads.', at: now}], followups:[]}));
+  saveLeads(); render(); toast('Sample leads added.');
+}
+checkAuth();
+</script>
+</body>
+</html>
